@@ -1381,6 +1381,8 @@ async function traversee(part='feux'){
     le second, avant la voie avion, protège la voie ; un véhicule nous précède dans la traversée ---- */
  let van=null;
  if(part==='dstop'){
+  // demandé par Cat (29/11) : plus de pelouse entre les avions stationnés et la voie ; béton continu
+  {const nb=new THREE.Mesh(new THREE.PlaneGeometry(84.5,140),mat(BETON));nb.rotation.x=-Math.PI/2;nb.position.set(-61.75,.026,-2);scene.add(nb)}
   const ap=new THREE.Mesh(new THREE.PlaneGeometry(56,58),mat(BETON));ap.rotation.x=-Math.PI/2;ap.position.set(-76,.03,-36);scene.add(ap);
   strip(-76,-62,-76,-4.2,.3,JAUNE,.07);strip(-76,4.2,-76,10,.3,JAUNE,.07);
   {const t=new THREE.Mesh(new THREE.PlaneGeometry(60,44),mat(BETON));t.rotation.x=-Math.PI/2;t.position.set(-49,.028,26);scene.add(t)}
