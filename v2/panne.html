@@ -299,7 +299,7 @@ BUZZ.car.traverse(o=>{if(o.isMesh)o.frustumCulled=false});
 const IN=new THREE.Group();veh.add(IN);
 const radio=new THREE.Object3D();radio.position.set(1.00,1.22,.12);IN.add(radio);
 const hazM=new THREE.MeshBasicMaterial({color:0xffa31a});
-const warn=new THREE.Mesh(new THREE.SphereGeometry(.03,12,10),hazM);warn.position.set(.95,1.30,-.05);warn.visible=false;IN.add(warn);
+const warn=new THREE.Mesh(new THREE.SphereGeometry(.03,12,10),hazM);warn.position.set(.63,1.24,-.05);warn.visible=false;IN.add(warn);
 const HAZ=[];
 let hazard=false;
 // nos bras, pour le geste
@@ -371,8 +371,8 @@ async function main(){
  await part('u06',2,[[.02,()=>L.card('Avertir le centre opérationnel','Il prévient la tour ou la vigie, pour stopper la circulation des avions dans la zone.')],[.45,stopPlane]]);
  await wait(1200);await look([VX+40,.6,1.6],1700);
  await part('u06',3,[[.02,()=>L.card('Rester sur place','Si on ne peut pas pousser le véhicule hors des bandes aéronautiques, on attend le dépannage ou le Flyco.')]]);
- L.card('À vous','Allumez les feux de détresse.');await look([VX+.95,1.30,-.05],1500);
- {const T=await target([VX+.95,1.30,-.05],'Feux de détresse',{left:1});T.kill('ok');hazard=true}await look([VX+40,.6,1.6],1500);
+ L.card('À vous','Allumez les feux de détresse.');await look([VX+.63,1.52,-.05],1500);
+ {const T=await target([VX+.63,1.24,-.05],'Feux de détresse',{left:1});T.kill('ok');hazard=true}await look([VX+40,.6,1.6],1500);
  await part('u06',4,[[.02,()=>L.card('Rester sur place',"Feux de détresse allumés, s'il reste de l'énergie.")]]);
  await wait(900);
  // et si un avion arrive malgré tout
