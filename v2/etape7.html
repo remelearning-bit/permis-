@@ -466,7 +466,7 @@ const PASS={a:-.45,L:20.5};
 function setPass(a,L){PASS.a=a;PASS.L=L;pass.rotation.y=a;tube.scale.z=L-2.2;tube.position.z=-(L-2.2)/2-2.2;cab.position.z=-L;pied.position.z=-Math.max(L*.72,18.2)} // le bogie reste côté avion, hors du cheminement (décision de Cat, 20/11)
 setPass(-.45,20.5);
 // les agents
-const placeur=person();placeur.position.set(0,0,24.8);placeur.rotation.y=Math.PI;placeur.visible=false;
+const placeur=person();const baton=(side)=>{const U=placeur.userData,h=U.b(side+'Hand'),c=U.b(side+'HandMiddle1')||U.b(side+'HandIndex1');if(!h)return;const F=h.position.length()||.25;const d=c?c.position.clone().normalize():new THREE.Vector3(0,1,0);const Lb=F*1.9;const m=new THREE.Mesh(new THREE.CylinderGeometry(F*.09,F*.09,Lb,10),new THREE.MeshStandardMaterial({color:0xff5a1f,emissive:0xff3b00,emissiveIntensity:.6}));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d);m.position.copy(d).multiplyScalar(Lb*.35);h.add(m)};baton('Left');baton('Right');placeur.position.set(0,0,24.8);placeur.rotation.y=Math.PI;placeur.visible=false;
 const agentRS=person();agentRS.position.set(9.2,0,7.4);agentRS.rotation.y=.98;agentRS.visible=false;
 const avitailleur=person();avitailleur.position.set(-9.8,0,-1.4);avitailleur.rotation.y=2.96;avitailleur.visible=false;
 // les cônes
