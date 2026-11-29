@@ -1263,12 +1263,12 @@ async function photoChemin(){
 }
 async function clipRouler(){
  const box=document.getElementById('vid'),v=document.getElementById('vv'),b=document.getElementById('vclose');
- v.removeAttribute('controls');v.muted=true;v.loop=false;v.preload='auto';v.src=CLIP_ROULER;v.currentTime=0;
+ v.removeAttribute('controls');v.muted=MUET;v.loop=false;v.preload='auto';v.src='../video/film-marquage.mp4';v.currentTime=0;
  b.textContent='Rouler';box.classList.add('on');box.classList.add('roul');
  let ch=document.getElementById('vchips');if(!ch){ch=document.createElement('div');ch.id='vchips';box.insertBefore(ch,b)}ch.innerHTML='';vHead('Étape 5 · La circulation des véhicules · 6 h 10','Le marquage au sol : les couleurs');
  await new Promise(r=>b.onclick=r);b.style.visibility='hidden';
  try{await v.play()}catch(e){}
- await new Promise(r=>{v.onended=r;setTimeout(r,12000)});
+ await new Promise(r=>{v.onended=r;setTimeout(r,FAST?4000:85000)});
  b.onclick=null;b.style.visibility='';b.style.display='none';
 }
 function clipFermer(){
@@ -1636,16 +1636,8 @@ async function traversee(part='feux'){
   if(part==='couleurs'){
    /* l'écran se joue à bord : le film de conduite, puis les trois couleurs et la question, sans scène 3D */
    await clipRouler();
-   await sayS('c20',[at('c20',.46,()=>chipCouleur('#ffffff','Blanc','La sécurité de la circulation des véhicules.',1)),
-    at('c20',.72,()=>chipCouleur('#f2c200','Jaune','La circulation des aéronefs.')),
-    at('c20',.9,()=>chipCouleur(ROUGE_CSS,'Rouge','Le danger.'))]);
    await questionCouleurs();
    jlog('6 h 10','Marquage : le jaune pour les avions');
-   /* même véhicule, même écran : on continue sur les cheminements, sans quitter le pare-brise */
-   await photoChemin();
-   await sayS('c21',[at('c21',.02,()=>chipCouleur('#ffffff','Lignes blanches',"Continues ou pointillées, de part et d'autre du cheminement quand il dessert les postes avion.",1)),
-    at('c21',.79,()=>chipCouleur('#ffffff','La flèche','Le sens de circulation.',1))]);
-   await sayS('c22',[at('c22',.13,()=>chipCouleur('repeating-linear-gradient(90deg,#fff 0 8px,#111 8px 16px)','Tiretets décalés, blancs et noirs',"Vous êtes dans la bande dégagée d'obstacles d'une voie de circulation avion."))]);
    jlog('6 h 10','Cheminements : lignes blanches et tiretets décalés');
    const r=await fin();clipFermer();return r}
   if(part==='chemins'){
