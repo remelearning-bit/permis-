@@ -207,8 +207,8 @@ function person(){const m=SkU.clone(XB.scene);m.traverse(o=>{if(o.isMesh){o.mate
  const mixer=new THREE.AnimationMixer(m);const idle=XB.animations.find(c=>c.name==='idle');if(idle)mixer.clipAction(idle).play();
  g.userData={m,mixer,pose:'idle',b:n=>m.getObjectByName('mixamorig'+n),t0:Math.random()*5};HUMANS.push(g);return g}
 function poseHuman(g,now){const U=g.userData;if(U.pose==='idle')return;g.updateMatrixWorld(true);const q=g.quaternion,v=(x,y,z)=>new THREE.Vector3(x,y,z).applyQuaternion(q),b=U.b;
- if(U.pose==='wave'){const s=Math.sin(now/300);aimQ(b('LeftArm'),b('LeftForeArm'),v(1,.2,0));aimQ(b('LeftForeArm'),b('LeftHand'),v(.25,.9,-.15+.6*s));aimQ(b('RightArm'),b('RightForeArm'),v(-1,.2,0));aimQ(b('RightForeArm'),b('RightHand'),v(-.25,.9,-.15+.6*s))}
- if(U.pose==='stop'){const c=.5+.5*Math.sin(now/260);aimQ(b('LeftArm'),b('LeftForeArm'),v(.2,1,0));aimQ(b('LeftForeArm'),b('LeftHand'),v(.5-1.05*c,.85,.1));aimQ(b('RightArm'),b('RightForeArm'),v(-.2,1,0));aimQ(b('RightForeArm'),b('RightHand'),v(-.5+1.05*c,.85,-.1))}
+ if(U.pose==='wave'){const s=Math.sin(now/320);aimQ(b('LeftArm'),b('LeftForeArm'),v(1,-.15,0));aimQ(b('LeftForeArm'),b('LeftHand'),v(.1,1,-.05+.3*s));aimQ(b('RightArm'),b('RightForeArm'),v(-1,-.15,0));aimQ(b('RightForeArm'),b('RightHand'),v(-.1,1,-.05+.3*s))}
+ if(U.pose==='stop'){const c=.75+.25*Math.sin(now/300);aimQ(b('LeftArm'),b('LeftForeArm'),v(.3,1,0));aimQ(b('LeftForeArm'),b('LeftHand'),v(-.8*c,.9,.05));aimQ(b('RightArm'),b('RightForeArm'),v(-.3,1,0));aimQ(b('RightForeArm'),b('RightHand'),v(.8*c,.9,-.05))}
  if(U.pose==='thumb'){aimQ(b('RightArm'),b('RightForeArm'),v(-1,.18,.3));aimQ(b('RightForeArm'),b('RightHand'),v(-1,.22,.3));const th=b('RightHandThumb1');if(th&&b('RightHandThumb2'))aimQ(th,b('RightHandThumb2'),v(0,1,0))}}
 /* ---------------- l'avion ---------------- */
 const avion=new THREE.Group();scene.add(avion);
