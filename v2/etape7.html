@@ -207,7 +207,8 @@ function person(){const m=SkU.clone(XB.scene);m.traverse(o=>{if(o.isMesh){o.mate
  const mixer=new THREE.AnimationMixer(m);const idle=XB.animations.find(c=>c.name==='idle');if(idle)mixer.clipAction(idle).play();
  g.userData={m,mixer,pose:'idle',b:n=>m.getObjectByName('mixamorig'+n),t0:Math.random()*5};HUMANS.push(g);return g}
 function poseHuman(g,now){const U=g.userData;if(U.pose==='idle')return;g.updateMatrixWorld(true);const q=g.quaternion,v=(x,y,z)=>new THREE.Vector3(x,y,z).applyQuaternion(q),b=U.b;
- if(U.pose==='wave'){const s=Math.sin(now/260);aimQ(b('LeftArm'),b('LeftForeArm'),v(.3,.9,.2));aimQ(b('LeftForeArm'),b('LeftHand'),v(.1-.55*s,.75,.35));aimQ(b('RightArm'),b('RightForeArm'),v(-.3,.9,.2));aimQ(b('RightForeArm'),b('RightHand'),v(-.1+.55*s,.75,.35))}
+ if(U.pose==='wave'){const s=Math.sin(now/300);aimQ(b('LeftArm'),b('LeftForeArm'),v(1,.2,0));aimQ(b('LeftForeArm'),b('LeftHand'),v(.25,.9,-.15+.6*s));aimQ(b('RightArm'),b('RightForeArm'),v(-1,.2,0));aimQ(b('RightForeArm'),b('RightHand'),v(-.25,.9,-.15+.6*s))}
+ if(U.pose==='stop'){const c=.5+.5*Math.sin(now/260);aimQ(b('LeftArm'),b('LeftForeArm'),v(.2,1,0));aimQ(b('LeftForeArm'),b('LeftHand'),v(.5-1.05*c,.85,.1));aimQ(b('RightArm'),b('RightForeArm'),v(-.2,1,0));aimQ(b('RightForeArm'),b('RightHand'),v(-.5+1.05*c,.85,-.1))}
  if(U.pose==='thumb'){aimQ(b('RightArm'),b('RightForeArm'),v(-1,.18,.3));aimQ(b('RightForeArm'),b('RightHand'),v(-1,.22,.3));const th=b('RightHandThumb1');if(th&&b('RightHandThumb2'))aimQ(th,b('RightHandThumb2'),v(0,1,0))}}
 /* ---------------- l'avion ---------------- */
 const avion=new THREE.Group();scene.add(avion);
@@ -709,7 +710,7 @@ async function vigie(prev){await next('Vers le poste voisin',[-30,0,30]);prev.ki
  // un avion arrive sur le poste voisin : le placeur le guide, on s'arrête
  placeur.position.set(-42,0,24.8);placeur.rotation.y=Math.PI;placeur.visible=true;Object.assign(ST2,{beacon:true,engines:true});A2.cale.forEach(c=>c.visible=false);
  const L=label([-42,1.9,24.8]).title('La vigie');
- placeur.userData.pose='wave';placePlane2(.4);const roll=anim(17000,t=>{placePlane2(.4+.6*(1-Math.pow(1-t,2.2)))});
+ placeur.userData.pose='wave';placePlane2(.4);const roll=anim(17000,t=>{placePlane2(.4+.6*(1-Math.pow(1-t,2.2)));placeur.userData.pose=t>.9?'stop':'wave'});
  await say('z17',[[.04,()=>L.card('Les aéronefs ont priorité','Conducteurs et piétons obéissent à la vigie et aux agents de la navigation aérienne.',{a:[-120,41,-170]})],[.35,()=>L.card('Quand un avion se gare',"On s'arrête. Même plus bas, le véhicule gêne la vue du commandant, surtout en placement automatique avec la mire.",{a:[-42,4.6,14]})],[.8,()=>L.card('Le placeur est devant vous','Arrêtez-vous, et considérez que le placeur est devant vous.',{a:[-42,1.9,24.8]})]]);
  await roll;placePlane2(1);Object.assign(ST2,{beacon:false,engines:false});A2.cale.forEach(c=>c.visible=true);placeur.userData.pose='idle';
  return L}
@@ -722,7 +723,7 @@ async function zec(prev){await next("Vers la zone d'évolution contrôlée",[30,
  // pendant la voix : l'avion arrive (zone active), puis il est calé, puis les feux se rallument pour le départ
  placePlane(.86);setPlane({beacon:true,engines:true,cales:false});placeur.position.set(0,0,24.8);placeur.rotation.y=Math.PI;placeur.visible=true;placeur.userData.pose='wave';
  let ar;
- await say('z20',[[.02,()=>{L.card("Active tant que l'avion n'est pas à la fois calé, moteurs arrêtés et feux éteints",'',{obj:avionCock});setZone(1,true);ar=anim(6500,t=>placePlane(.86+.14*(1-Math.pow(1-t,2))))}],
+ await say('z20',[[.02,()=>{L.card("Active tant que l'avion n'est pas à la fois calé, moteurs arrêtés et feux éteints",'',{obj:avionCock});setZone(1,true);ar=anim(6500,t=>{placePlane(.86+.14*(1-Math.pow(1-t,2)));placeur.userData.pose=t>.85?'stop':'wave'})}],
   [.36,()=>L.card("Active à l'arrivée","Dès le début du placement, jusqu'à ce que le responsable au sol indique la fin : avion calé, moteurs arrêtés, feux anticollision éteints.",{a:[0,1.9,24.8]})],
   [.55,async()=>{await ar;placePlane(1);setPlane({beacon:false,engines:false,cales:true});placeur.userData.pose='idle';setZone(0)}],
   [.66,()=>{L.card('Active au départ',"Dès l'allumage des feux anticollision, jusqu'à ce que l'avion ait quitté le poste et que le souffle ait cessé.",{obj:avionBeac});setPlane({beacon:true});placeur.visible=false;placeur.userData.pose='idle';setZone(1,true)}]]);
@@ -741,7 +742,7 @@ async function classer(L){step('classer');L.title('Zone active, ou pas ?');L.car
  const DEP=new THREE.Vector3(-6,0,-46);
  const reset=()=>{placeur.visible=false;placeur.userData.pose='idle';placeur.position.set(0,0,24.8);placeur.rotation.y=Math.PI;repous.visible=false};
  const STAGE=[
-  async()=>{reset();placeur.visible=true;placeur.userData.pose='wave';setPlane({beacon:true,engines:true,cales:false});await anim(3200,t=>placePlane(.9+.1*(1-Math.pow(1-t,2))));placeur.userData.pose='idle'},
+  async()=>{reset();placeur.visible=true;placeur.userData.pose='wave';setPlane({beacon:true,engines:true,cales:false});await anim(3200,t=>{placePlane(.9+.1*(1-Math.pow(1-t,2)));placeur.userData.pose=t>.8?'stop':'wave'});placeur.userData.pose='idle'},
   async()=>{reset();placePlane(1);setPlane({beacon:false,engines:false,cales:true});placeur.position.set(6,0,21);placeur.rotation.y=1.0;placeur.visible=true;placeur.userData.pose='idle';await wait(300)},
   async()=>{reset();setPlane({beacon:true,engines:false,cales:true});await wait(600)},
   // départ : repoussage par l'engin attelé au train avant, puis l'avion s'éloigne par ses moteurs, son souffle balaie le poste
