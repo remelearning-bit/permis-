@@ -1298,7 +1298,7 @@ async function traversee(part='feux'){
  // un seul monde pour tout le trajet de l'étape 5 ; chaque écran est un lieu (part) : zone30, couleurs, chemins, feux
  const HD={zone30:['6 h 07','Zone 30'],ligne:['6 h 11','La ligne de sécurité'],couleurs:['6 h 10','Le marquage au sol : les couleurs'],chemins:['6 h 10','Les cheminements véhicules'],feux:['6 h 12','Traverser une voie avion'],dstop:['6 h 13','Le double stop'],zecdeb:['6 h 14',"Quand la zone d'évolution contrôlée déborde"],man:['7 h 32','La frontière, en trois dimensions']};
  step();{const TT={couleurs:['Étape 5 · le marquage au sol','Les couleurs'],feux:['Étape 5',HD[part][1]],dstop:['Étape 5',HD[part][1]],zecdeb:['Étape 5',HD[part][1]]}[part];head(TT?TT[0]:H5+' · '+HD[part][0],TT?TT[1]:HD[part][1]);document.getElementById('hd').classList.add('tl')}if(innerWidth<700)headOff();
- const host=document.createElement('div');host.id='trav';host.innerHTML='<canvas></canvas><svg class="ld"></svg><div class="ui"></div>';document.body.appendChild(host);setTimeout(()=>host.classList.add('in'),FAST?0:60);
+ const host=document.createElement('div');host.id='trav';host.innerHTML='<canvas></canvas><svg class="ld"></svg><div class="ui"></div>';document.body.appendChild(host);if(part!=='couleurs')setTimeout(()=>host.classList.add('in'),FAST?0:60);/* le film du marquage se joue sans la scène 3D : on ne la montre pas pendant qu'il se prépare */
  const cv=host.querySelector('canvas'),ldv=host.querySelector('.ld'),UI=host.querySelector('.ui');
  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
  const scene=new THREE.Scene();const CIEL=0xd3dde3;
