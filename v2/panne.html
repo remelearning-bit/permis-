@@ -283,6 +283,13 @@ async function loadBuzz(){
  const glass=[];
  g.scene.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];
   ms.forEach(m=>{if(/Glass|Window/i.test(m.name||'')||/Glass|Window/i.test(o.name||'')){m.transparent=true;m.opacity=.22;m.depthWrite=false;m.color&&m.color.set(0x0b141c);if('transmission' in m)m.transmission=0;glass.push(o)}})});
+ /* ID. Buzz : sans ciel à refléter, les pièces métalliques (liserés chromés, planche de bord, volant) sortaient noires, en traits épais ; on lui donne un ciel doux à refléter */
+ {const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(50,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float h=normalize(p).y;vec3 top=vec3(.62,.76,1.),hor=vec3(1.,1.,.98),gr=vec3(.55,.56,.53);vec3 c=h>0.?mix(hor,top,pow(h,.55)):mix(hor,gr,pow(-h,.45));gl_FragColor=vec4(c,1.);}'})));
+  const bx=(w,h,x,y,z,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+  bx(22,10,0,30,0,3);bx(8,16,-30,10,10,2.2);bx(8,16,30,10,-10,2.2);
+  const env=pm.fromScene(es,.03).texture;pm.dispose();
+  g.scene.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.isMeshStandardMaterial&&!m.transparent){m.envMap=env;m.envMapIntensity=m.metalness>.5?.9:.5;m.needsUpdate=true}})})}
  g.scene.userData.glass=glass;return window.__BUZZ=g.scene}
 /* ID. Buzz REM : repère du modèle (avant = -z, droite = +x) -> repère du module (avant = +x, droite = +z) ; le nez reste où était celui de l'ancien fourgon */
 function makeBuzz(base){
