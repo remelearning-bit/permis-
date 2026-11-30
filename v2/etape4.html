@@ -856,7 +856,7 @@ Object.assign(IC,{
 async function cover(){window.__cvx&&window.__cvx();step();headOff();
  vue(`<div class="cv3 cv5" style="--vi:url(${IMG.couv4})"><div class="cv3t"><p class="k">Étape 4 · 5 h 45</p><h1>L'inspection du véhicule avant utilisation</h1><span class="ul" style="width:100%"></span><p class="s" style="max-width:30ch">Le véhicule est devant vous. Avant de monter, on en fait le tour.</p></div><p class="sbn">Étape 4 · L'inspection du véhicule</p></div>`);
  await contV("C'est parti");vzOff();
- {const _p=photo('voiture',FAST?10:900);setCam(PORT()?{zoom:1}:{mode:'contain'});await _p;await wait(350)}
+ {const _p=photo('voiture',FAST?10:900);if(S3on()){S3set('R');Object.assign(V,S3R());mv=null}else setCam({zoom:1});await _p;await wait(350)}
  const L=label([0,0,0],{big:1,lead:false}).title('Étape 4 · 5 h 45').card("L'inspection du véhicule avant utilisation","Le véhicule est devant vous. Avant de monter, on en fait le tour.");
  try{const a=jload();delete a[ETAPE];localStorage.setItem(JK,JSON.stringify(a))}catch(e){}
  await sayS('v01',[W('v01','Tout véhicule',()=>L.card('En bon état général','Tout véhicule ou engin qui circule sur les aires, et contrôlé régulièrement.'))]);
