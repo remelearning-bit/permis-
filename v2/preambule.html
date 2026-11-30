@@ -743,7 +743,7 @@ async function candidat(){step();head('Préambule','Le candidat');
 
 /* 5. l'attestation : la photo de l'Annexe 8, parcourue partie par partie */
 async function attestation(){step();window.__zmSrc=IMG.annexeT;head('Préambule',"L'attestation de réussite");
- vue(`<div class="attp"><div class="attd"><img src="${IMG.annexeT}" alt=""></div><div class="attt"><p class="t">Annexe 8</p><p class="s">L'attestation de réussite, qui vaut autorisation de conduite, s'appelle aussi l'annexe 8. Le centre de formation la remplit.</p><p class="f">Ici, un exemple fictif.</p></div></div>`);
+ vue(`<div class="attp"><div class="attd"><img src="${IMG.annexeT}" alt=""></div><div class="attt"><p class="t">Annexe 8</p><p class="s">L'attestation de réussite, qui vaut autorisation de conduite, s'appelle aussi l'annexe 8. Le centre de formation la remplit.</p></div></div>`);
  await sayS('p10b',[]);await contV();return null}
 
 /* 6. vrai ou faux : la question se pose sur les deux frises */
