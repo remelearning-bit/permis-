@@ -833,9 +833,9 @@ const src=()=>{const s=new Set();(window.REDO||[]).forEach(k=>{[typeof IMG!=='un
 function scan(){const S=src();if(!S.size)return;document.querySelectorAll('img').forEach(im=>{if(im.dataset.rd||!S.has(im.getAttribute('src')))return;im.dataset.rd=1;const p=im.parentElement;if(!p)return;if(getComputedStyle(p).position==='static')p.style.position='relative';const t=document.createElement('span');t.className='rds';t.textContent='Photo à refaire';p.appendChild(t)})}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});setTimeout(scan,500)})();
 /* 1. la couverture et les quatre parties */
-async function cover(){window.__cvx&&window.__cvx();step();{const _p=photo('aerien',FAST?10:900);setCam({zoom:1.08});await _p;await wait(350)}
+async function cover(){window.__cvx&&window.__cvx();step();await wait(250);
  const L=label([0,0,0],{big:1,lead:false}).title('Étape 1 · 5 h 00').card('La réglementation et les règles à respecter sur Roissy','Cinq heures, prise de service. Avant de prendre le volant, les textes qui fixent les règles.');
- await cont(L,"C'est parti");try{const a=jload();delete a[ETAPE];localStorage.setItem(JK,JSON.stringify(a))}catch(e){}L.kill();return null}
+ L.el.style.visibility='hidden';await cont(L,"C'est parti");try{const a=jload();delete a[ETAPE];localStorage.setItem(JK,JSON.stringify(a))}catch(e){}L.kill();return null}
 const PARTS=[['1','Le contexte réglementaire et les consignes','book'],['2','Les sanctions','euro'],['3','Les acteurs du contrôle','eye'],['4',"L'obtention de l'autorisation de conduite",'card']];
 async function quatre(){step();head(H1,'Prise de service');
  vue(`<div class="hero"><p class="huge" id="h5">5 h 00</p><p class="cap">Prise de service</p><p class="sub">Avant de toucher un volant : ce qui encadre tout le reste.</p></div>`);
