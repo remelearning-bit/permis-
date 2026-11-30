@@ -806,7 +806,7 @@ async function roissy(){step();headOff();const _ph=photo('terminaux',FAST?10:900
  await sayS('i01',[],{zoom:1.04});
  VZ.classList.remove('clear');head('Introduction','Pourquoi une formation spéciale pour Roissy ?');
  const PART=['Ses contraintes géographiques','Son architecture','Ses caractéristiques propres','À 25 kilomètres au nord de Paris'];
- vue(`<div class="duoS"><div class="dl"><div class="nvb"><p class="bigy" id="mp" style="visibility:hidden">0,0</p><p class="sub" id="mps">Chaque aéroport a ses particularités.</p></div><p class="colh" style="margin-top:8px">Extrait : Europe 1, La Matinale.</p></div>
+ vue(`<div class="duoS"><div class="dl"><div class="nvb"><p class="bigy" id="mp" style="visibility:hidden">0,0</p><p class="sub" id="mps">Chaque aéroport a ses particularités.</p></div></div>
   <div class="dr cl2"><p class="colh">Chaque aéroport a ses particularités</p>${PART.map((t,i)=>`<div class="gi" id="r${i+1}"><b>${i+1}</b><div><p class="t">${nb(t)}</p></div></div>`).join('')}</div></div>`);
  const chiffre=()=>{const m=$c('#mp');if(!m||m.style.visibility!=='hidden')return;m.style.visibility='';$c('#mps').textContent='Millions de passagers en 2019.';countTo('#mp',76.2,2400,v=>v.toFixed(1).replace('.',','))};
  const suite=()=>{const e=$c('#mps');if(e)e.innerHTML=nb('Millions de passagers en 2019. Le premier aéroport de France. Et 72,0 millions en 2025.')};
