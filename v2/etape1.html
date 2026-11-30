@@ -1127,17 +1127,10 @@ async function bls(){step();head("4 · L'autorisation de conduite",'Le Bureau Lo
  await sayS('e39',[at('e39',.02,()=>show('#b0')),...BLS.map((m,i)=>W('e39',m[2],()=>on('#b'+(i+1)),.005))]);
  await pause(2200);return null}
 async function annexes(){step();await goPh('annexe8',{mode:'contain'},400);
- camTo({mode:'contain',x:pt(.5,.36)[0],z:pt(.5,.36)[2],zoom:PORT()?1:1.4},600); // 27/11 : le document de l'annexe 8 plus grand dès l'ouverture
+ setCam({mode:'contain'}); // 30/11 : une seule slide, le document entier, sans zoom sur une partie
  const L=label([0,0,0],{lead:false}).title('Les demandes à déposer');L.el.classList.add('pn21','pn23');
- const z=(fy,zoom)=>camTo({mode:'contain',x:pt(.45,fy)[0],z:pt(.45,fy)[2],zoom},1600);
- L.card("L'annexe 8 : la demande d'autorisation","La demande d'autorisation de conduite, permis T. Version 8 du 6 novembre 2025.",{a:null});await cont(L,'Suivant');
- z(.27,1.9);L.card('Partie 2 · Formation théorique','À remplir par le centre de formation agréé.',{a:null});await cont(L,'Suivant');
- z(.45,1.9);L.card('Partie 3 · Partie pratique',"À remplir par le représentant de l'employeur ou le centre de formation agréé. Elle doit être réalisée dans les 40 jours qui suivent la réussite de la formation théorique.",{a:null});await cont(L,'Suivant');
- z(.72,1.7);L.card('Parties 4 et 5 · Aptitude et engagement',"L'employeur atteste l'aptitude du demandeur à la conduite en zone côté piste. Le demandeur atteste être titulaire d'un permis de conduire en cours de validité, et s'engage à respecter les règles de conduite et de stationnement.",{a:null});await cont(L,'Suivant');
- z(.45,2.2);L.card("Jusqu'à 3 mois","Dûment rempli et signé dans sa totalité, ce formulaire permet au demandeur de conduire dans la zone considérée jusqu'à 3 mois à compter de la validation de la formation théorique, en attendant l'autorisation délivrée par le Groupe ADP.",{a:null});await cont(L,'Suivant');
- await photo('annexe8p2');setCam({mode:'contain'});L.card('Page 2 · Les objectifs de sécurité','À atteindre par les conducteurs : avant la conduite, en conduite, et pour la circulation et le stationnement au poste avion.',{a:null});await cont(L,'Suivant');
- await photo('annexe7a');setCam({mode:'contain'});L.card("Pour la pratique : l'annexe 7","La grille de passage de la formation pratique. Pour chaque thème, on coche : atteint, non atteint, ou non applicable.",{a:null});await cont(L,'Suivant');
- await photo('annexe7b');setCam({mode:'contain'});L.card('Un avis','Favorable ou défavorable. La grille est signée par le référent ou le formateur habilité, et par le demandeur.',{a:null});
+ L.card("L'annexe 8 : l'attestation de réussite","L'attestation de réussite, qui vaut autorisation de conduite, s'appelle aussi l'annexe 8. La partie 2 est à remplir par le centre de formation, la partie 3 par le centre de formation ou par l'employeur.",{a:null});await cont(L,'Suivant');
+ await photo('annexe7a');setCam({mode:'contain'});L.card("L'annexe 7","La pratique est attestée par l'annexe 7, la grille de passage de la formation pratique.",{a:null});
  await cont(L);L.kill();return null}
 /* 12. au Bureau Local de Sûreté : cinq questions, autant d'essais que voulu */
 async function quizBLS(){step();head('Au Bureau Local de Sûreté · 5 h 19','Cinq questions, celles du chapitre');
@@ -1505,6 +1498,7 @@ body:has(.cov1) #vbtn{bottom:calc(110px + env(safe-area-inset-bottom))}
 
 .lab.pn21 .card{background:none!important;border:0!important;box-shadow:none!important;padding-left:0}
 .lab.pn21 .card .t{font-weight:800;font-size:clamp(20px,2.3vw,32px);color:var(--marine)}.lab.pn21 .card .s{font-weight:700;font-size:clamp(17px,1.9vw,26px);color:var(--marine)}
+@media(max-width:560px){.lab.pn23 .card .t{font-size:17px;line-height:1.12;margin-bottom:4px}.lab.pn23 .card .s{font-size:13.5px;line-height:1.25}.lab.pn23 .h{font-size:13px}}
 .pill9{display:flex;align-items:center;gap:14px;margin:12px 0;background:var(--marine);color:#fff;border-radius:22px;padding:12px 24px;font-weight:800;font-size:clamp(24px,3vw,44px);box-shadow:0 4px 0 var(--jaune)}.pill9 svg{width:30px;height:30px;fill:none;stroke-width:3;stroke-linecap:round}
 .c4 .rd{width:clamp(64px,8vw,100px);height:clamp(64px,8vw,100px)}.c4{flex:0 1 auto}.flx>.c4+.sbn{margin-top:auto}
 

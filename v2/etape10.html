@@ -968,7 +968,7 @@ async function quizP(id,Q,h,what,bk,ret){let E=0;const MISS=new Set();
   gv.textContent=i<Q.length-1?'Question suivante':'Terminer';gv.classList.add('on');await new Promise(r=>gv.onclick=r)}
  jlog(h,`${what} : ${Q.length} question${Q.length>1?"s":""}${errTxt(E)}`);return gate(id,E,Q.length,[...MISS].sort((a,b)=>a-b),what,ret)}
 
-const permis=NUM('permis10','Pour obtenir le permis',['s21'],[['s21',.05,'Au Bureau Local de Sûreté','Les attestations de formation permis T, théorique et pratique, pour obtenir le titre définitif.'],['s21',.6,'L\'Annexe 8','La demande d\'autorisation de conduite.'],['s21',.82,'L\'Annexe 7','La grille de la formation pratique.']],{tm:'8 h 08',white:1});
+const permis=NUM('permis10','Pour obtenir le permis',['s21'],[['s21',.05,'À l\'Accueil des professionnels','Le dossier complet se dépose à l\'Accueil des professionnels du Groupe ADP, pour obtenir l\'autorisation de conduite.'],['s21',.6,'L\'Annexe 8','La demande d\'autorisation de conduite.'],['s21',.82,'L\'Annexe 7','La grille de la formation pratique.']],{tm:'8 h 08',white:1});
 async function fin(){step();headOff();head('Étape 10 terminée · 8 h 10','Dixième case cochée');
  vue(`<div class="fin2"><div class="pc"><div class="ph1"><span class="T">T</span><p>Votre permis<br>est complet</p></div><div class="cs">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<b>${n}</b>`).join('')}</div></div>
   <div class="jcard"><p class="lb">Votre journal de la matinée</p><ul class="jl">${jhtml(true)}</ul></div></div>`);
