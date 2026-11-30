@@ -802,12 +802,9 @@ async function plan(){step();head('Préambule','Le plan de la matinée');
 
 /* 9. pourquoi Roissy : le contexte, la carte, les chiffres, le film */
 async function roissy(){step();headOff();const _ph=photo('terminaux',FAST?10:900);await Promise.all([_ph,camTo({zoom:1},FAST?60:900)]);VZ.classList.add('clear');
- const HV=(()=>{let v=document.getElementById('hvid');if(!v){v=document.createElement('video');v.id='hvid';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src='../video/survol-cdg_2026-11.mp4';document.body.insertBefore(v,document.getElementById('ui'))}return v})();
- try{HV.currentTime=0;HV.playbackRate=1.5;HV.style.opacity=1;HV.play().catch(()=>{})}catch(e){}
  vue(`<div class="hero">${bub('Xavier',"Pourquoi une formation spéciale pour Roissy ? Un aéroport, c'est un aéroport, non ?")}</div>`);
  await sayS('i01',[],{zoom:1.04});
- {const t0=performance.now();while(!FAST&&HV.currentTime<12&&performance.now()-t0<9500)await new Promise(r=>setTimeout(r,150))}
- VZ.classList.remove('clear');setTimeout(()=>{HV.style.opacity=0;setTimeout(()=>{try{HV.pause()}catch(e){}},900)},900);head('Introduction','Pourquoi une formation spéciale pour Roissy ?');
+ VZ.classList.remove('clear');head('Introduction','Pourquoi une formation spéciale pour Roissy ?');
  const PART=['Ses contraintes géographiques','Son architecture','Ses caractéristiques propres','À 25 kilomètres au nord de Paris'];
  vue(`<div class="duoS"><div class="dl"><div class="nvb"><p class="bigy" id="mp" style="visibility:hidden">0,0</p><p class="sub" id="mps">Chaque aéroport a ses particularités.</p></div></div>
   <div class="dr cl2"><p class="colh">Chaque aéroport a ses particularités</p>${PART.map((t,i)=>`<div class="gi" id="r${i+1}"><b>${i+1}</b><div><p class="t">${nb(t)}</p></div></div>`).join('')}</div></div>`);
