@@ -1707,8 +1707,9 @@ async function maj(){step();headOff();head('Étape 5 · Nouveautés','Ce qui cha
 .mjw{width:min(1100px,94vw);margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .mjg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .mjc{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;background:#fff;border:3px solid #0F1E46;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 0 #D6DBE4;position:relative}
-.mjc .th{height:min(32vh,260px);overflow:hidden;background:#EEF0F4;border-bottom:3px solid #0F1E46}
-.mjc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mjc .th{height:min(40vh,340px);overflow:hidden;background:#fff;border-bottom:3px solid #0F1E46}
+.mjc img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+@media(min-width:701px){.fq:has(.mjw){justify-content:center}}
 .mjc .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
 .mjc .pl{align-self:flex-start;background:#FFC400;color:#0F1E46;border:2px solid #0F1E46;border-radius:8px;font-weight:800;font-size:.8rem;padding:1px 9px}
 .mjc h3{margin:4px 0 0;font-size:1.12rem;line-height:1.2;color:#0F1E46}
@@ -1719,7 +1720,7 @@ async function maj(){step();headOff();head('Étape 5 · Nouveautés','Ce qui cha
 .mjo{pointer-events:auto;position:fixed;inset:0;z-index:9999;background:rgba(15,30,70,.78);display:flex;align-items:center;justify-content:center;padding:14px}
 .mjo img{max-width:96vw;max-height:calc(100vh - 110px);border-radius:12px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .mjo button{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#F28C1E;color:#0F1E46;border:0;border-radius:999px;font-weight:800;font-size:1rem;padding:10px 26px;cursor:pointer}
-@media(max-width:700px){.mjg{grid-template-columns:1fr;gap:10px}.mjc{flex-direction:row;align-items:stretch}.mjc .th{height:auto;width:30%;min-height:92px;border-bottom:0;border-right:3px solid #0F1E46;flex:none}.mjc .tx{padding:8px 10px}.mjc h3{font-size:.95rem;margin:2px 0 0}.mjc p{display:none}.mjc.vu::after{top:6px;right:6px;font-size:.7rem}}`;document.head.appendChild(st)}
+@media(max-width:700px){.mjg{grid-template-columns:1fr;gap:10px}.mjc{flex-direction:row;align-items:stretch}.mjc .th{height:auto;width:34%;min-height:92px;border-bottom:0;border-right:3px solid #0F1E46;flex:none}.mjc .tx{padding:8px 10px}.mjc h3{font-size:.95rem;margin:2px 0 0}.mjc p{display:none}.mjc.vu::after{top:6px;right:6px;font-size:.7rem}}`;document.head.appendChild(st)}
  vue(`<div class="flx f6 fq"><div class="mjw"><div class="mjg">${MAJ.map((m,i)=>`<button class="mjc" data-i="${i}"><div class="th"><img src="${IMG[m[0]]}" alt=""></div><div class="tx"><span class="pl">${m[1]}</span><h3>${m[2]}</h3><p>${m[3]}</p></div></button>`).join('')}</div><p class="mjn"></p></div></div>`);
  const cs=[...document.querySelectorAll('.mjc')],nt=document.querySelector('.mjn'),seen=new Set();
  const upd=()=>{cs.forEach((c,i)=>{c.classList.toggle('vu',seen.has(i));c.classList.toggle('pz',!seen.has(i))});nt.textContent=seen.size+' sur 3 vus'+(seen.size<3?' · cliquez sur une carte entourée en orange':'')};
@@ -2251,7 +2252,7 @@ body.fph #hd .k,body.fph #hd .t{color:#fff!important;text-shadow:0 2px 12px rgba
 .lgo text{font-family:Nunito,"Nunito Sans",Arial,sans-serif}@media(max-width:700px){.lgo .bub{transform:scale(.62);transform-origin:720px 534px}}
 @media(max-width:700px){.c5c .bks5{grid-template-columns:1fr 1fr!important}}
 @media(min-width:701px){body.wph #hd .t{font-size:26px!important;line-height:1.1!important}body.wph #hd .k{font-size:13px!important}
-body.wph .flx.f6.fq{top:112px!important}
+body.wph .flx.f6.fq{top:142px!important}@media (max-width:700px){.fq{top:156px!important}}
 .sk.widep{flex-direction:column!important;gap:12px!important;align-items:stretch!important}
 .sk.widep .skf{flex:1 1 0!important;max-width:none!important;width:100%!important;align-self:stretch!important;min-height:0!important;height:auto!important}
 .sk.widep .skf img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important}
