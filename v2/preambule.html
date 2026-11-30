@@ -91,8 +91,8 @@ body.subs #sub{display:block}
 #cap.on{opacity:1}
 body.subs #cap{bottom:auto;top:16px}
 
-#vid{position:fixed;inset:0;bottom:calc(46px + env(safe-area-inset-bottom));z-index:20;background:var(--ciel);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
-#vid.on{display:flex}
+#vid{position:fixed;inset:0;bottom:calc(46px + env(safe-area-inset-bottom));z-index:20;background:var(--ciel);display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s .5s;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
+#vid.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .5s ease}
 #vid video{width:min(1100px,100%);max-height:calc(100% - 96px);border-radius:12px;background:#000;box-shadow:0 8px 30px rgba(38,60,82,.2)}
 #vid .act{margin-top:0}
 
@@ -813,14 +813,14 @@ async function roissy(){step();headOff();const _ph=photo('terminaux',FAST?10:900
  await sayS('i02',[W('i02','ses contraintes',()=>on('#r1','on')),W('i02','son architecture',()=>on('#r2','on')),W('i02','ses caractéristiques',()=>on('#r3','on')),
   W('i02','Roissy-Charles',()=>on('#r4','on')),W('i02','Il a accueilli',chiffre),W('i02',"C'est le premier",suite),W('i02','La vidéo',()=>{})]);
  ['#r1','#r2','#r3','#r4'].forEach(k=>on(k,'on'));chiffre();suite();
- const vv=$('#vv'),vid=$('#vid');const openFilm=async()=>{vv.src='../video/intro.mp4';vid.classList.add('on');VO.pause();
+ const vv=$('#vv'),vid=$('#vid');const openFilm=async()=>{VO.pause();vv.preload='auto';vv.src='../video/intro.mp4';await new Promise(r=>{const t=setTimeout(r,FAST?50:2500);vv.addEventListener('canplay',()=>{clearTimeout(t);r()},{once:true});vv.load()});vid.classList.add('on');
   try{await vv.play()}catch(e){if(!$('#vplay')){$('#vclose').insertAdjacentHTML('beforebegin','<button class="act" id="vplay">Lancer le film</button>');$('#vplay').onclick=()=>{vv.play().catch(()=>{});$('#vplay').remove()}}}
   await new Promise(r=>{$('#vclose').onclick=r;vv.onended=r});vv.pause();vid.classList.remove('on')};
  // le film ne se lance pas tout seul : l'apprenant choisit de le regarder (consigne n°3, § 5.1.1.2)
  if(!$('#vcred'))$('#vclose').insertAdjacentHTML('beforebegin','<p id="vcred" style="margin:0;font-size:var(--B);color:var(--pierre)">Extrait : Europe 1, La Matinale.</p>');
  let seen=false;
  for(;;){VB.innerHTML=`<button class="act alt">${seen?'Revoir le film':'Regarder le film'}</button><button class="act">Continuer</button>`;VB.querySelectorAll('button').forEach(b=>b.style.pointerEvents='auto');
-  {const nv=document.querySelector('.stage .nvb');let pf=document.getElementById('pfilm');if(nv&&!pf){nv.insertAdjacentHTML('beforeend','<button type="button" id="pfilm" class="pfilm"></button>');pf=document.getElementById('pfilm')}if(pf){pf.textContent=(seen?'Revoir le film':'Regarder le film');pf.onclick=()=>{const a=VB.querySelector('.alt');a&&a.click()}}}
+  {const nv=document.querySelector('.stage .nvb');let pf=document.getElementById('pfilm');if(nv&&!pf){nv.insertAdjacentHTML('beforeend','<button type="button" id="pfilm" class="pfilm"></button>');pf=document.getElementById('pfilm')}if(pf){pf.textContent=(seen?'Revoir le film':'Regarder le film');pf.onclick=()=>{const a=VB.querySelector('.alt');a&&a.click()};const al=VB.querySelector('.alt');if(al)al.style.display='none'}}
   const b=await new Promise(r=>VB.querySelectorAll('button').forEach(x=>x.onclick=()=>r(x)));VB.innerHTML='';if(!b.classList.contains('alt'))break;await openFilm();seen=true}
  return null}
 
