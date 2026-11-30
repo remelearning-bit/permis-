@@ -1130,7 +1130,6 @@ async function annexes(){step();head("4 · L'autorisation de conduite",'Les anne
  vue(`<div class="flx frz"><div class="fl">
  <div class="st"><span class="n">1</span><b>La théorie réussie</b><img src="${IMG.annexe8}" alt=""><p>L'attestation de réussite, qui vaut autorisation de conduite, s'appelle aussi l'annexe 8. La partie 2 est remplie par le centre de formation.</p></div>
  <div class="st"><span class="n">2</span><b>La pratique</b><img src="${IMG.annexe7a}" alt=""><p>La pratique est attestée par l'annexe 7. La partie 3 de l'annexe 8 est remplie par le centre de formation ou par l'employeur.</p></div>
- <div class="st"><span class="n">3</span><b>Le dépôt</b><span class="rd">${IX.pin}</span><p>Le dossier se dépose à l'Accueil des professionnels, qui délivre l'autorisation. En attendant, vous circulez au plus 3 mois, avec la copie de la demande.</p></div>
  </div></div>`);
  const L=label([0,0,0],{lead:false});L.el.classList.add('pn21','frzL');await cont(L);L.kill();return null}
 /* 12. au Bureau Local de Sûreté : cinq questions, autant d'essais que voulu */
@@ -1541,14 +1540,14 @@ var b=d.querySelector('.cxb'),busy=false;b.onclick=function(){if(busy)return;bus
 </script><style id="frise1130">
 html body .lab.frzL{position:fixed!important;left:auto!important;top:auto!important;right:max(24px,4vw)!important;bottom:70px!important;transform:none!important;width:auto!important;padding:0!important}html body .lab.frzL .h{display:none}
 .frz{display:flex;flex-direction:column;gap:12px;justify-content:flex-start;height:auto!important;min-height:0!important}
-.frz .fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,32px);align-items:stretch}
+.frz .fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.2vw,32px);align-items:stretch}
 .frz .st{position:relative;background:#fff;border:3px solid var(--marine);border-radius:18px;padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px;color:var(--marine);box-shadow:0 10px 22px rgba(15,30,70,.12)}
 .frz .st:not(:last-child)::after{content:"";position:absolute;right:calc(-1 * clamp(14px,2.2vw,32px) + 2px);top:50%;width:0;height:0;border-left:10px solid var(--marine);border-top:9px solid transparent;border-bottom:9px solid transparent}
 .frz .n{width:40px;height:40px;border-radius:50%;background:#FFC400;border:3px solid var(--marine);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
 .frz b{font-size:clamp(19px,2vw,28px);font-weight:800}
-.frz .st img{width:100%;height:clamp(90px,19vh,190px);object-fit:cover;object-position:top;border-radius:10px;border:1px solid #d6dbe6}
+.frz .st img{width:100%;height:clamp(90px,18vh,200px);object-fit:cover;object-position:top;border-radius:10px;border:1px solid #d6dbe6}
 .frz .st .rd{width:clamp(70px,8vw,100px);height:clamp(70px,8vw,100px);align-self:center;margin:6px 0}
-.frz .st p{margin:0;font-weight:700;font-size:clamp(14px,1.35vw,19px);line-height:1.3}
+.frz .st p{margin:0;font-weight:700;font-size:clamp(15px,1.45vw,20px);line-height:1.3}
 .frz .frb{margin:0;text-align:right}
 @media(max-width:700px){html body #vz .stage:has(.frz){bottom:54px}.frz .fl{grid-template-columns:1fr;gap:9px}.frz .st{display:grid;grid-template-columns:34px 1fr;column-gap:10px;row-gap:3px;padding:10px 12px}.frz .st:not(:last-child)::after{display:none}.frz .n{grid-row:1;grid-column:1;width:30px;height:30px;font-size:15px}.frz b{grid-row:1;grid-column:2;font-size:17px;align-self:center}.frz .st img,.frz .st .rd{display:none}.frz .st p{grid-row:2;grid-column:1/3;font-size:13.5px;line-height:1.27}.frz .frb{margin-top:2px}}
 </style>
