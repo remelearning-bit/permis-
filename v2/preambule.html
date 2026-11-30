@@ -801,7 +801,7 @@ async function plan(){step();head('Préambule','Le plan de la matinée');
  await contV();return gate('plan',E,1,7,'Le plan de la matinée')}
 
 /* 9. pourquoi Roissy : le contexte, la carte, les chiffres, le film */
-async function roissy(){step();headOff();await photo('terminaux',FAST?10:900);setCam({zoom:1});VZ.classList.add('clear');
+async function roissy(){step();headOff();const _ph=photo('terminaux',FAST?10:900);await Promise.all([_ph,camTo({zoom:1},FAST?60:900)]);VZ.classList.add('clear');
  vue(`<div class="hero">${bub('Xavier',"Pourquoi une formation spéciale pour Roissy ? Un aéroport, c'est un aéroport, non ?")}</div>`);
  await sayS('i01',[],{zoom:1.04});
  VZ.classList.remove('clear');head('Introduction','Pourquoi une formation spéciale pour Roissy ?');
