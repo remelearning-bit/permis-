@@ -861,7 +861,7 @@ async function stat(L){step('stat');L.title('Le stationnement');
  sv.kill();L.card('Oui, sur un emplacement réservé','En marche arrière, moteur coupé, frein de parc serré, feux éteints.',{ok:1});
  const x=SPOTS[3];await driveAt(van,[[24,29.2],[34,29.4],[x+7,29.8],[x+9,31.5]],CHEMIN);await driveAt(van,[[x+9,31.5],[x+3,32.8],[x,35.5],[x,37.6]],AU_PAS*1.6,true);
  await wait(1500);return L}
-async function quiz(prev){prev.html(`<button class="act" id="goq">Passer aux questions</button>`);await new Promise(r=>$('#goq').onclick=r);prev.kill();await go('quiz');step('quiz');
+async function quiz(prev){prev.html(`<button class="act" id="goq">Passer au contrôle de l'étape 7</button>`);await new Promise(r=>$('#goq').onclick=r);prev.kill();await go('quiz');step('quiz');
  const Qs=[{id:'z40',q:"Si un incendie se produit sur un poste avion, je dois :",o:[["Appeler les pompiers.",0,"Pas en premier : d'abord couper le carburant, avec l'arrêt d'urgence de l'hydrant, puis appeler les pompiers."],["Utiliser un extincteur pour éteindre le feu.",0,"Seulement si vous avez suivi une formation incendie."],["Frapper le dispositif de coupure d'urgence du point hydrant puis appeler les pompiers.",1,"L'arrêt d'urgence d'abord, le dix-huit ensuite."]]},
   {id:'z41',q:"Qu'appelle-t-on la ligne de sécurité ?",o:[["Une ligne imaginaire au-delà de laquelle un badge d'accès est obligatoire.",0,"Non : c'est une ligne peinte, et elle sépare deux secteurs."],["Une ligne blanche axiale que l'avion doit suivre au roulage.",0,"La ligne axiale est jaune, et elle guide l'avion. La ligne de sécurité, c'est autre chose."],["Une ligne de peinture blanche délimitant le secteur trafic du secteur manœuvre.",1,"Blanche, continue, derrière les postes : la frontière du permis T."]]},
   {id:'z42',q:"Le périmètre de sécurité collision autour d'un avion dont les moteurs sont à l'arrêt, est de :",o:[["1 m maximum.",1,"Un mètre au maximum des points extrêmes de l'avion, ou les cônes."],["3 m.",0,"Trois mètres, c'est le périmètre incendie pendant l'avitaillement."],["15 m à l'avant et 200 m à l'arrière.",0,"Quinze mètres, c'est l'aspiration devant un réacteur en marche. Moteurs arrêtés, c'est un mètre."]]},
@@ -869,7 +869,7 @@ async function quiz(prev){prev.html(`<button class="act" id="goq">Passer aux que
  QS=Qs;return ask(Qs)}
 let QS=null;const SEUIL=2;
 async function ask(Qs){let score=0;MISSED=[];
- for(let i=0;i<Qs.length;i++){const Qq=Qs[i];const el=document.createElement('div');el.className='qz';el.innerHTML=`<p class="n">Question ${i+1} sur ${Qs.length}</p><p class="q">${nb(Qq.q)}</p>`+Qq.o.map((o,k)=>`<button class="opt" data-k="${k}">${nb(o[0])}</button>`).join('');ui.appendChild(el);
+ for(let i=0;i<Qs.length;i++){const Qq=Qs[i];const el=document.createElement('div');el.className='qz';el.innerHTML=`<p class="n">Contrôle de l'étape 7 · Questions d'entraînement · Question ${i+1} sur ${Qs.length} · il en faut ${SEUIL} pour passer</p><p class="q">${nb(Qq.q)}</p>`+Qq.o.map((o,k)=>`<button class="opt" data-k="${k}">${nb(o[0])}</button>`).join('');ui.appendChild(el);
   const sp=Qq.id&&LINES[Qq.id]?say(Qq.id):wait(FAST?0:400);
   const pick=await new Promise(r=>el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>r(b)));
   const k=+pick.dataset.k,good=!!Qq.o[k][1];if(good)score++;else MISSED.push(Qq.rev||REVQ[Qq.id]);
@@ -893,12 +893,12 @@ let MISSED=[],SER=0;
 async function fin(score){
  // seuil : la moitié au moins (2 sur 4, décision de Cat) ; en dessous, on revoit les parties manquées, puis on répond à l'autre série
  while(score<SEUIL){const parts=[...new Set(MISSED)];
-  const L=label([0,0,0],{lead:false}).title('Les questions').card(plur(score),`Il en faut au moins ${SEUIL} pour passer à l'étape 8. On revoit d'abord : ${parts.map(k=>REVN[k].charAt(0).toLowerCase()+REVN[k].slice(1)).join(', ')}. Puis une nouvelle série de questions.`,{ko:1}).html(`<button class="act" id="again">Revoir la partie</button>`);
+  const L=label([0,0,0],{lead:false}).title("Contrôle de l'étape 7").card(plur(score),`Il en faut au moins ${SEUIL} pour passer à l'étape 8. On revoit d'abord : ${parts.map(k=>REVN[k].charAt(0).toLowerCase()+REVN[k].slice(1)).join(', ')}. Puis une nouvelle série de questions.`,{ko:1}).html(`<button class="act" id="again">Revoir la partie</button>`);
   await new Promise(r=>$('#again').onclick=r);L.kill();await wait(300);
   for(const k of parts)await revoir(k);
   await go('quiz');SER++;const QQ=(SER%2?QS2:QS).slice();for(let i=QQ.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[QQ[i],QQ[j]]=[QQ[j],QQ[i]]}
   jlog('7 h 29','Parties revues : '+parts.map(k=>REVN[k]).join(', '));score=await ask(QQ)}
- jlog('7 h 28',`Questions de l'étape : ${plur(score)}`);
+ jlog('7 h 28',`Contrôle de l'étape 7 : ${plur(score)}`);
  step('fin');await go('haut',2500);
  const L=label([0,0,-6],{big:1,lead:false}).title('Étape 7 terminée · 7 h 30').card(plur(score),'').html(`<p class="s" style="margin-top:14px;font-weight:600">Votre journal de l'étape</p><ul class="jl">${jhtml(false)}</ul>`).html(`<a class="act" style="text-decoration:none" href="etape8.html${MUET?'?muet':''}">Étape 8 · L'aire de manœuvre</a>`);
  await say('z44')}

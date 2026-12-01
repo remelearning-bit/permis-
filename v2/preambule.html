@@ -677,7 +677,7 @@ async function marche(){step();head('Préambule','Comment ça marche');
   ["Dix étapes, dans l'ordre","On ne passe à la suivante qu'après avoir terminé la précédente."],
   ['Deux voix','Deux collègues qui échangent.'],
   ['La main','Elle vous montre où cliquer.'],
-  ["Des questions d'entraînement",'Au moins la moitié de bonnes réponses. Sinon, on revoit la partie, puis une nouvelle série. Chaque réponse est expliquée.'],
+  ["Un contrôle à la fin de chaque étape","Des questions d'entraînement : au moins la moitié de bonnes réponses. Sinon, on revoit la partie, puis une nouvelle série. Chaque réponse est expliquée."],
   ['Le journal',"Il note chaque décision de la matinée, avec l'heure."]]);
  await sayS('p04',[at('p04',.02,()=>{D.paint(0);countTo('#h330',210,2600,v=>{const m=Math.round(v);return `${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`})}),
   W('p04','Elle se fait',()=>D.paint(1)),W('p04','Et vous nous',()=>D.paint(2))]);
