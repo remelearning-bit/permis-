@@ -4,15 +4,15 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 
 const cv=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+let ratio=Math.min(devicePixelRatio||1,1.25);R.setPixelRatio(ratio);
+R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 const BG=0xb9bec2;
 const scene=new THREE.Scene();scene.background=new THREE.Color(BG);scene.fog=new THREE.Fog(BG,45,130);
 const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.55;
 const cam=new THREE.PerspectiveCamera(34,16/9,.1,300);
 const sun=new THREE.DirectionalLight(0xfff4e8,2.1);sun.position.set(-14,24,18);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-18;sc.right=18;sc.top=18;sc.bottom=-18;sc.near=1;sc.far=80;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
+sun.shadow.mapSize.set(1024,1024);const sc=sun.shadow.camera;sc.left=-18;sc.right=18;sc.top=18;sc.bottom=-18;sc.near=1;sc.far=80;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
 scene.add(sun,new THREE.HemisphereLight(0xffffff,0x8d9398,.7));
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0xa4a9ad,roughness:.95,metalness:0}));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
@@ -43,7 +43,7 @@ new GLTFLoader().loadAsync(window.GLB).then(gl=>{plane=gl.scene;
   const disc=new THREE.Mesh(new THREE.CircleGeometry(PR*1.02,64),new THREE.MeshBasicMaterial({color:0xe9edf0,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
   disc.rotation.y=0;node.add(disc);
   const blades=node.getObjectByName('Helice_Pales_'+n.slice(-1));const ghosts=[];
-  if(blades){for(let k=-11;k<=11;k++){if(!k)continue;const gm=blades.clone();gm.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material=Array.isArray(o.material)?o.material.map(m=>{const c=m.clone();c.transparent=true;c.opacity=0;c.depthWrite=false;return c}):(()=>{const c=o.material.clone();c.transparent=true;c.opacity=0;c.depthWrite=false;return c})()}});gm.rotation.z=k*.045;gm.visible=false;node.add(gm);ghosts.push(gm)}}
+  if(blades){for(let k=-5;k<=5;k++){if(!k)continue;const gm=blades.clone();gm.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material=Array.isArray(o.material)?o.material.map(m=>{const c=m.clone();c.transparent=true;c.opacity=0;c.depthWrite=false;return c}):(()=>{const c=o.material.clone();c.transparent=true;c.opacity=0;c.depthWrite=false;return c})()}});gm.rotation.z=k*.095;gm.visible=false;node.add(gm);ghosts.push(gm)}}
   props.push({node,mats,disc,ghosts})});
  loaded=true;try{parent.postMessage({h3d:'ready'},'*')}catch(e){}});
 
@@ -62,8 +62,10 @@ const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 function size(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 addEventListener('message',e=>{const d=e.data;if(d&&typeof d.shot==='number')go(d.shot);if(d&&d.at!=null&&window.__still)window.__still(d)});
-let ang=0,last=performance.now();
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+let ang=0,last=performance.now(),fc=0,acc=0,sf=0;
+function frame(now){requestAnimationFrame(frame);const raw=now-last;const dt=Math.min(.05,raw/1000);last=now;
+ acc+=raw;fc++;if(fc>=24){const avg=acc/fc;fc=0;acc=0;if(avg>26&&ratio>.55){ratio=Math.max(.55,ratio*.8);R.setPixelRatio(ratio);size()}}
+ if(spinning&&(++sf%3===0))R.shadowMap.needsUpdate=true;
  if(flying){const u=Math.min(1,(now-t0)/dur),e=ease(u);
   const p=from.p.clone().lerp(to.p,e);p.y+=Math.sin(e*Math.PI)*.9;
   cam.position.copy(p);look.copy(from.t).lerp(to.t,e);if(u>=1)flying=false}
@@ -72,7 +74,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  /* hélices : à l'arrêt, puis montée en régime jusqu'à ne plus se voir */
  let w=0,blur=0;if(spinning){const u=(now-spinT0)/1000;w=Math.min(1,u/2.4);w=w*w*(3-2*w)*72;blur=Math.min(1,Math.max(0,(w-14)/34))}
  props.forEach((p,i)=>{p.node.rotation.z+=w*dt*(i?1:1);p.mats.forEach(m=>m.opacity=1-blur*.9);p.disc.material.opacity=blur*.3;
-  p.ghosts.forEach(g=>{g.visible=blur>0;g.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.opacity=blur*.055)})})});
+  p.ghosts.forEach(g=>{g.visible=blur>0;g.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.opacity=blur*.1)})})});
  /* zones qui pulsent doucement */
  const pu=.5+.5*Math.sin(now/420);zones.forEach(z=>{z.userData.fill.material.opacity=.14+.2*pu;z.userData.lab.visible=shot===0||flying&&shot===0});
  R.render(scene,cam)}
