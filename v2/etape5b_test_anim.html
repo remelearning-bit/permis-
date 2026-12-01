@@ -998,7 +998,7 @@ const HFX=(()=>{let live=[];const clear=()=>{live.forEach(f=>{try{f()}catch(e){}
      const s=ov(img,IMG.hel3,'opacity:.4;clip-path:ellipse(17% 37% at 48.2% 49.2%);transform-origin:49.6% 48.6%');
      const a=s.animate([{transform:'rotate(0deg)'},{transform:'rotate(4deg)'}],{duration:90,iterations:Infinity,direction:'alternate'});live.push(()=>a.cancel());return}
     o.style.opacity=(i%3<Math.ceil(i/n*3))?1:0},100);live.push(()=>clearInterval(iv))}}})();
-const helices=S('hel1','Les hélices',['k25','k26'],[["k25",0.3,"4 mètres minimum","Devant les hélices."],["k25",0.6,"Attendre l’arrêt complet","Avant de pénétrer sur le poste."],["k25",0.9,"Elles tournent encore","Une hélice qui tourne ne se voit pas."],["k26",0.6,"Les hélicoptères","Même vigilance."]],undefined,{k:'Étape 5, suite · Risques moteurs',swaps:[['k25',0.5,'hel2']],fx:[['k25',0.02,i=>HFX.zones(i)],['k25',0.5,()=>HFX.clear()],['k25',0.78,i=>HFX.spin(i)]]});
+const helices=S('hel1','Les hélices',['k25'],[["k25",0.3,"4 mètres minimum","Devant les hélices."],["k25",0.6,"Attendre l’arrêt complet","Avant de pénétrer sur le poste."],["k25",0.9,"Elles tournent encore","Une hélice qui tourne ne se voit pas."]],undefined,{k:'Étape 5, suite · Risques moteurs',swaps:[['k25',0.5,'hel2']],fx:[['k25',0.02,i=>HFX.zones(i)],['k25',0.5,()=>HFX.clear()],['k25',0.78,i=>HFX.spin(i)]]});
 
 /* 6. les bonnes pratiques (diapos 173 à 185) */
 const pratiques=S('brume','Les bonnes pratiques',['k28','k29'],[["k28",0.15,"Stationnement","Freins serrés, moteur éteint."],["k28",0.3,"Feux","Position allumés, jamais de feux de route. Gyrophares interdits."],["k28",0.5,"Météo","Nuit, neige, verglas : adapter."],["k28",0.6,"Convois","Respecter la longueur."],["k28",0.8,"Recul, faible visibilité","Les règles dédiées."]],undefined,{k:'Étape 5, suite · Au quotidien'});
@@ -1015,6 +1015,7 @@ const souffle=()=>stepper({head:H5,fr:SOUFF3D,ph:'souff1',cap:'Matériel souffl�
  [null,'Prévenez',"Prévenez le contrôleur de la zone. Sans radio, appelez le centre opérationnel côté piste au 01 48 16 47 55 : choix 1 pour le secteur TRA, choix 2 pour le secteur MAN.",'souff3'],
  [null,'Arrimez',"Arrimez votre matériel et ne le laissez jamais au sol.",'souff4']]});
 const helico=()=>stepper({head:H5,html:1,ph:'heli1',cap:'Les hélicoptères',items:[
+ ['k26','Les hélicoptères','Même vigilance.','heli1'],
  [null,'Le souffle',"Le souffle d'un hélicoptère soulève et déplace ce qui traîne au sol. Il peut projeter des graviers et des cailloux sur plus de 40 mètres.",'heli1'],
  [null,'Les enveloppes de souffle',"Le guide de la DSAC retient deux enveloppes de souffle : 56 km/h et 80 km/h, avec une marge de 30 %.",'heli1'],
  [null,"Avant l'arrivée","Avant l'arrivée, vérifiez que rien ne peut s'envoler sur l'aire de poser et sur ses abords.",'heli2'],
