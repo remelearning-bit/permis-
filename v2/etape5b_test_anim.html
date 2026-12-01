@@ -992,13 +992,20 @@ const HFX=(()=>{let live=[];const clear=()=>{live.forEach(f=>{try{f()}catch(e){}
    ['ellipse(19.1% 10.6% at 40.5% 56%)','ellipse(21.6% 13.3% at 65.8% 63.1%)'].forEach(c=>{
     const o=ov(img,IMG.hel1,'opacity:0;clip-path:'+c+';filter:saturate(2.6) brightness(1.05)');
     const a=o.animate([{opacity:0},{opacity:.95},{opacity:0}],{duration:1600,iterations:Infinity,easing:'ease-in-out'});live.push(()=>a.cancel())})},
+  zoom(img){clear();if(reduce){__sw(img,IMG.hel2);return}
+   const o=ov(img,IMG.hel2,'opacity:0;object-fit:cover');img.style.transformOrigin='40.4% 43%';const D=1700;
+   const a=img.animate([{transform:'none'},{transform:'translate(11.4%,2.7%) scale(3.3)'}],{duration:D,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+   const b=o.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:D,fill:'forwards'});
+   const done=()=>{img.src=IMG.hel2;img.style.transformOrigin='';a.cancel();o.remove()};
+   b.onfinish=()=>{const n=new Image();n.src=IMG.hel2;(n.decode?n.decode():Promise.resolve()).then(done,done)};
+   live.push(()=>{a.cancel();b.cancel();img.style.transformOrigin=''})},
   spin(img){clear();const o=ov(img,IMG.hel3,'opacity:0');
    if(reduce){o.style.opacity=1;return}
    let i=0;const n=26;const iv=setInterval(()=>{i++;if(i>=n){clearInterval(iv);o.style.opacity=1;
      const s=ov(img,IMG.hel3,'opacity:.4;clip-path:ellipse(17% 37% at 48.2% 49.2%);transform-origin:49.6% 48.6%');
      const a=s.animate([{transform:'rotate(0deg)'},{transform:'rotate(4deg)'}],{duration:90,iterations:Infinity,direction:'alternate'});live.push(()=>a.cancel());return}
     o.style.opacity=(i%3<Math.ceil(i/n*3))?1:0},100);live.push(()=>clearInterval(iv))}}})();
-const helices=S('hel1','Les hélices',['k25'],[["k25",0.3,"4 mètres minimum","Devant les hélices."],["k25",0.6,"Attendre l’arrêt complet","Avant de pénétrer sur le poste."],["k25",0.9,"Elles tournent encore","Une hélice qui tourne ne se voit pas."]],undefined,{k:'Étape 5, suite · Risques moteurs',swaps:[['k25',0.5,'hel2']],fx:[['k25',0.02,i=>HFX.zones(i)],['k25',0.5,()=>HFX.clear()],['k25',0.78,i=>HFX.spin(i)]]});
+const helices=S('hel1','Les hélices',['k25'],[["k25",0.3,"4 mètres minimum","Devant les hélices."],["k25",0.6,"Attendre l’arrêt complet","Avant de pénétrer sur le poste."],["k25",0.9,"Elles tournent encore","Une hélice qui tourne ne se voit pas."]],undefined,{k:'Étape 5, suite · Risques moteurs',swaps:[],fx:[['k25',0.02,i=>HFX.zones(i)],['k25',0.5,i=>HFX.zoom(i)],['k25',0.78,i=>HFX.spin(i)]]});
 
 /* 6. les bonnes pratiques (diapos 173 à 185) */
 const pratiques=S('brume','Les bonnes pratiques',['k28','k29'],[["k28",0.15,"Stationnement","Freins serrés, moteur éteint."],["k28",0.3,"Feux","Position allumés, jamais de feux de route. Gyrophares interdits."],["k28",0.5,"Météo","Nuit, neige, verglas : adapter."],["k28",0.6,"Convois","Respecter la longueur."],["k28",0.8,"Recul, faible visibilité","Les règles dédiées."]],undefined,{k:'Étape 5, suite · Au quotidien'});
