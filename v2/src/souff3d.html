@@ -810,15 +810,6 @@ function small(anchor,txt,opts={}){const el=document.createElement('div');el.cla
 Object.keys(ZONES).forEach(k=>{ZONES[k].tag=small(ZONES[k].pos,ZONES[k].label)});
 
 
-// --- repères d'échelle : engins posés HORS du secteur de souffle (côtés et au-delà de 3 longueurs) ---
-baggageTractor(46,-62,0); baggageCart(46,-68.5,0); baggageCart(46,-73.5,0);
-cateringTruck(52,-100,-Math.PI/2);
-containerStack(-48,-58,0.2);
-supervisionVan(-52,-92,0.1);
-fuelTruck(-24,-150,Math.PI/2);
-baggageTractor(12,-148,0.1); baggageCart(12,-154.5,0.1);
-boardingStairs(-34,-30,Math.PI/2);
-genset(30,-30,-Math.PI/2);
 ZEC.visible=false;
 {const LA=37.6,Z0=-18.8,half=Math.PI/8;
  const mk=(inner,outer,col,op,y)=>{const g=new THREE.RingGeometry(inner,outer,64,1,Math.PI/2*3-half-0,2*half);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(0,y,Z0);scene.add(m);return m};
