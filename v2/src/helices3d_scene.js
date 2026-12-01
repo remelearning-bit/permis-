@@ -52,7 +52,7 @@ const aspect=()=>cam.aspect;
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 function shotPose(n){const a=Math.max(1,1.35/aspect());
  if(n===0)return{p:V(9.6*a,5.2*(a>1?1.12:1),24*a),t:V(0,1.5,1.2)};
- return{p:V(8.6+(a-1)*3,2.45,9.4+(a-1)*3),t:V(PX-.2,2.45,PROP_Z-.1)}}
+ return{p:V(11.2+(a-1)*3.5,3.4,13+(a-1)*3.5),t:V(PX-.3,1.9,PROP_Z+.2)}}
 let spinT0=0,spinning=false;let shot=0,from=null,to=null,t0=0,dur=2600,flying=false;
 function go(n){if(n===0)spinning=false;if(n===1||n===0){from={p:cam.position.clone(),t:look.clone()};to=shotPose(n);t0=performance.now();dur=n===1?2800:1400;flying=true;shot=n}
  else if(n===2){spinT0=performance.now();spinning=true;shot=2}}

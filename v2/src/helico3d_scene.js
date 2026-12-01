@@ -54,8 +54,9 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const a_=()=>Math.max(1,1.35/cam.aspect);
 function pose(n){const a=a_();
  if(n===0)return{p:V(6.4*a,3.7,6.8*a+CZ),t:V(0,1.9,CZ+.2)};
- if(n===1)return{p:V(10.5*a,1.5,9*a+CZ),t:V(0,1.3,CZ)};
- return{p:V(13*a,15*a,15*a+CZ),t:V(0,0,CZ)}}
+ if(n===1)return{p:V(10*a,6.5*a,13*a+CZ),t:V(0,.4,CZ)};
+ if(n===2)return{p:V(13*a,15*a,15*a+CZ),t:V(0,0,CZ)};
+ return{p:V(.01,24*Math.max(1,a*.9),CZ+3),t:V(0,0,CZ)}}
 let shot=0,from=null,to=null,t0=0,dur=2000,flying=false,tShot=performance.now(),spinT0=performance.now();
 const look=pose(0).t.clone();cam.position.copy(pose(0).p);
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
@@ -79,7 +80,7 @@ function frame(now){requestAnimationFrame(frame);if(paused){last=now;return}cons
  /* surbrillance du rotor (shot 0) et enveloppes (shot 2) */
  const pu=.5+.5*Math.sin(now/420);
  const ow=shot===0?1:0;wd.material.opacity+=((ow*(.12+.14*pu))-wd.material.opacity)*Math.min(1,dt*6);wr.material.opacity+=((ow*.95)-wr.material.opacity)*Math.min(1,dt*6);
- const oe=shot===2?1:shot===1?.45:0;envMats.forEach(m=>{m.opacity+=((m.userData.o*oe)-m.opacity)*Math.min(1,dt*5)});
+ const oe=shot>=1?1:0;envMats.forEach(m=>{m.opacity+=((m.userData.o*oe)-m.opacity)*Math.min(1,dt*5)});
  /* poussière */
  const op=shot===0?0:1;pm2.opacity+=((op*.7)-pm2.opacity)*Math.min(1,dt*4);
  if(pm2.opacity>.01){for(let i=0;i<NP;i++){const s=st[i];s.r+=s.v*dt*(1-Math.min(.8,s.r/maxR));if(s.r>maxR){s.r=Math.random()*R80*.9;s.a=Math.random()*6.283;s.v=2+Math.random()*6;s.h=.03+Math.random()*.25}
