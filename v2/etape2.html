@@ -240,7 +240,7 @@ const TMAP={"r1":[[0.0,0.0],[0.338,0.308],[0.338,0.324],[0.596,0.565],[0.596,0.6
 const IMG={};
 const DIM={};
 const Q=new URLSearchParams(location.search);const FAST=Q.has('fast');
-const MUET=Q.has('muet');const AUDIO=MUET?'sans-voix/':(Q.get('audio')||'../audio/');if(MUET){document.body.classList.add('subs');document.getElementById('brep').style.display='none'}
+const MUET=Q.has('muet');const AUDIO=MUET?'sans-voix/':(Q.get('audio')||'../audio/');if(MUET){document.getElementById('brep').style.display='none'}
 const $=s=>document.querySelector(s);const ui=$('#ui');const lead=$('#lead');
 const wait=ms=>new Promise(r=>setTimeout(r,FAST?Math.min(ms,ms/12):ms));
 /* ---------------- rendu : la photo posée à plat, la caméra au-dessus ---------------- */
@@ -1061,7 +1061,7 @@ async function fin(){step();mapOff();head('Étape 2 terminée · 5 h 30','Deuxi�
  vue(`<div class="flx"><div class="f25 e2"><div class="cv">${p3dHTML('width:100%;height:100%')}<span class="ck">✓</span></div><div class="tx25"><p class="k">Étape 2 validée</p><p class="v">Le zonage et la cartographie</p><span class="ul"></span><p class="k">Prochaine étape :</p><p class="v2">L'accès au côté piste</p></div></div><div class="pmini t25 e2" id="pmn">${ET.map((e,i)=>`<i class="${i<2?'now':''}">${i<2?'✓':i+1}</i>`).join('')}</div><p class="sbn">Étape 2 sur 10 terminée</p></div>`);setTimeout(()=>p3dMount(),0);
  cur().classList.add('vb');
  await sayS('r10',[at2('r10',.02,()=>{const i=$c('#pmn i:nth-of-type(2)');i.classList.add('now');i.innerHTML='✓'})]);
- VB.innerHTML=`<a class="act" style="text-decoration:none;pointer-events:auto" href="${NEXT}">Étape 3 · L'accès au côté piste</a>`}
+ VB.innerHTML=`<a class="act" style="text-decoration:none;pointer-events:auto" href="${NEXT}${(NAV?'?nav':'')+(MUET?(NAV?'&':'?')+'muet':'')}">Étape 3 · L'accès au côté piste</a>`}
 const NEXT='etape3.html';
 runSeq([['La plongée',ouverture],['Côté ville, côté piste : les zones',deuxMondes],['À vous : six endroits',sixEndroits],['Au poste',auPoste],['Les postes de stationnement',postes],['Questions',questions],["Fin de l'étape",fin]]);
 
