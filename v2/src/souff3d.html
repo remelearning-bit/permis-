@@ -846,7 +846,7 @@ const DURATION=96000;const startTime=performance.now();
 const fillEl=document.getElementById('fill'), nextBtn=document.getElementById('nextBtn');
 
 scene.traverse(o=>{if(o.isMesh){const plane=o.geometry&&o.geometry.type==='PlaneGeometry';o.castShadow=!plane;o.receiveShadow=true;if(o.material&&o.material.isMeshStandardMaterial&&!o.material.map)o.material.envMapIntensity=.55;}});
-function resize(){R_.setSize(innerWidth,innerHeight);const a=innerWidth/innerHeight;cam.aspect=a;cam.fov=a<1?Math.min(75,2*Math.atan(Math.tan(27.5*Math.PI/180)/a)*180/Math.PI):55;cam.updateProjectionMatrix()}
+function resize(){R_.setSize(innerWidth,innerHeight);const a=innerWidth/innerHeight;cam.aspect=a;cam.fov=a<1?Math.min(75,2*Math.atan(Math.tan(27.5*Math.PI/180)/a)*180/Math.PI):55;if(a>1.2)cam.setViewOffset(innerWidth,innerHeight,innerWidth*.17,-innerHeight*.06,innerWidth,innerHeight);else cam.clearViewOffset();cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 
 function frame(){
@@ -854,7 +854,7 @@ function frame(){
   const now=performance.now();
   const elapsed=PT()*DURATION;
   const loopT=elapsed/DURATION;
-  const {pos,look}=camAt(loopT);
+  const _a=Math.atan2(96,84)+now/1000*0.13,_R=128,_cx=0,_cz=-40;const pos=[_cx+_R*Math.sin(_a),82+4*Math.sin(now/4000),_cz+_R*Math.cos(_a)],look=[0,0,-40];
   const kP=cam.aspect<1?1.32:1; // en portrait, la caméra recule un peu pour garder le sujet dans le cadre
   cam.position.set(look[0]+(pos[0]-look[0])*kP,look[1]+(pos[1]-look[1])*kP,look[2]+(pos[2]-look[2])*kP);
   cam.lookAt(look[0],look[1],look[2]);
