@@ -406,7 +406,7 @@ async function cont(L,txt='Continuer'){const id='c'+Math.random().toString(36).s
 let prog=0;const NSTEP=13;function step(){prog++;$('#prog').style.width=(prog/NSTEP*100)+'%'}
 /* ---------------- les visuels ---------------- */
 const VZ=$('#vz'),HD=$('#hd'),VB=$('#vbtn');
-function head(k,t){if(document.body.classList.contains('chb')&&/^(\d+ · .+|Étape \d+(, suite)? · [^\d]+)$/.test(chN(k)))k='';const h=(k?`<p class="k">${nb(k)}</p>`:'')+`<p class="t">${nb(t)}</p>`;clearTimeout(HD._t);
+function head(k,t){if(document.body.classList.contains('chb')&&/^(\d+ · .+|Étape \d+(, suite)? · [^\d]+)$/.test(chN(k)))k='';k=k.replace(/^Étape \d+(?:, suite)? · (?:(?!\d)[^·]+(?: · |$))?/,'');const h=(k?`<p class="k">${nb(k)}</p>`:'')+`<p class="t">${nb(t)}</p>`;clearTimeout(HD._t);
  if(FAST||HD._h===h||!HD._h){HD.innerHTML=h;HD._h=h;HD.style.opacity='';HD.classList.add('on');return}
  HD._h=h;HD.classList.add('on');HD.style.transition='opacity .22s ease';HD.style.opacity=0;HD._t=setTimeout(()=>{HD.innerHTML=h;HD.style.opacity=1},230)}
 function headOff(){HD.classList.remove('on')}
